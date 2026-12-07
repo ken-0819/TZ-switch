@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">時區快切</string>
+    <string name="sc_ip">按公網 IP 偵測時區</string>
+    <string name="sc_ip_short">IP 偵測</string>
+    <string name="sc_next">切換到下一個地區</string>
+    <string name="sc_next_short">下一個地區</string>
+    <string name="sc_open">開啟時區快切</string>
+    <string name="sc_open_short">開啟應用</string>
+    <string name="tile_label">時區快切</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:icon="@drawable/ic_launcher_foreground" android:enabled="true" android:shortcutId="next_zone" android:shortcutShortLabel="@string/sc_next_short" android:shortcutLongLabel="@string/sc_next">
+        <intent android:targetPackage="com.tzswitch.zone" android:action="android.intent.action.VIEW" android:data="tzswitch://switch?toggle=true" android:targetClass="com.tzswitch.zone.MainActivity" />
+    </shortcut>
+    <shortcut android:icon="@drawable/ic_launcher_foreground" android:enabled="true" android:shortcutId="ip_check" android:shortcutShortLabel="@string/sc_ip_short" android:shortcutLongLabel="@string/sc_ip">
+        <intent android:targetPackage="com.tzswitch.zone" android:action="android.intent.action.VIEW" android:data="tzswitch://switch?ipcheck=true" android:targetClass="com.tzswitch.zone.MainActivity" />
+    </shortcut>
+    <shortcut android:icon="@drawable/ic_launcher_foreground" android:enabled="true" android:shortcutId="open_app" android:shortcutShortLabel="@string/sc_open_short" android:shortcutLongLabel="@string/sc_open">
+        <intent android:targetPackage="com.tzswitch.zone" android:action="android.intent.action.MAIN" android:targetClass="com.tzswitch.zone.MainActivity" />
+    </shortcut>
+</shortcuts>

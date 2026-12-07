@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set android:interpolator="@android:interpolator/decelerate_quint"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <alpha android:duration="155" android:fromAlpha="0.0" android:toAlpha="1.0" />
+    <translate android:duration="225" android:fromYDelta="4.799998%" android:toYDelta="0.0%" />
+    <scale android:duration="225" android:pivotX="50.0%" android:pivotY="53.999996%" android:fromXScale="0.962" android:toXScale="1.0" android:fromYScale="0.962" android:toYScale="1.0" />
+</set>

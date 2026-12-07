@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">時差スイッチ</string>
+    <string name="sc_ip">IP から時差を検出</string>
+    <string name="sc_ip_short">IP 検出</string>
+    <string name="sc_next">次の地域へ切り替え</string>
+    <string name="sc_next_short">次の地域</string>
+    <string name="sc_open">時差スイッチを開く</string>
+    <string name="sc_open_short">アプリを開く</string>
+    <string name="tile_label">タイムゾーン</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zona Rápida</string>
+    <string name="sc_ip">Detectar zona por IP</string>
+    <string name="sc_ip_short">Detectar IP</string>
+    <string name="sc_next">Cambiar a la siguiente región</string>
+    <string name="sc_next_short">Siguiente región</string>
+    <string name="sc_open">Abrir Zona Rápida</string>
+    <string name="sc_open_short">Abrir app</string>
+    <string name="tile_label">Zona horaria</string>
+</resources>

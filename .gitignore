@@ -1,0 +1,24 @@
+# 构建产物
+/dist/
+*.apk
+
+# 签名密钥（不要提交）
+*.jks
+*.keystore
+*.p12
+
+# 本地环境
+local.properties
+.idea/
+.vscode/
+
+# 备份 / 日志 / 临时
+*.bak
+*.log
+*.tmp
+~$*
+
+# 系统文件
+.DS_Store
+Thumbs.db
+.nomedia

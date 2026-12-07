@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مبدّل المنطقة الزمنية</string>
+    <string name="sc_ip">الكشف عبر عنوان IP</string>
+    <string name="sc_ip_short">كشف IP</string>
+    <string name="sc_next">التبديل إلى المنطقة التالية</string>
+    <string name="sc_next_short">المنطقة التالية</string>
+    <string name="sc_open">فتح التطبيق</string>
+    <string name="sc_open_short">فتح</string>
+    <string name="tile_label">المنطقة الزمنية</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TZ Switch</string>
+    <string name="sc_ip">Detect zone by IP</string>
+    <string name="sc_ip_short">IP Detect</string>
+    <string name="sc_next">Switch to next region</string>
+    <string name="sc_next_short">Next region</string>
+    <string name="sc_open">Open TZ Switch</string>
+    <string name="sc_open_short">Open app</string>
+    <string name="tile_label">Time Zone</string>
+</resources>

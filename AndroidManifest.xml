@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest android:versionCode="174" android:versionName="1.4.1" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="com.tzswitch.zone" platformBuildVersionCode="35" platformBuildVersionName="15"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <application android:theme="@android:style/Theme.Material.NoActionBar" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:allowBackup="false" android:supportsRtl="true" android:usesCleartextTraffic="true">
+        <activity android:label="@string/app_name" android:name="com.tzswitch.zone.MainActivity" android:exported="true" android:launchMode="singleTop" android:configChanges="keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|density|fontScale">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="tzswitch" android:host="switch" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity>
+        <activity-alias android:name="com.tzswitch.zone.LauncherAccent0" android:targetActivity="com.tzswitch.zone.MainActivity" android:icon="@mipmap/ic_launcher_t0" android:label="@string/app_name" android:exported="true" android:enabled="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="com.tzswitch.zone.LauncherAccent1" android:targetActivity="com.tzswitch.zone.MainActivity" android:icon="@mipmap/ic_launcher_t1" android:label="@string/app_name" android:exported="true" android:enabled="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="com.tzswitch.zone.LauncherAccent2" android:targetActivity="com.tzswitch.zone.MainActivity" android:icon="@mipmap/ic_launcher_t2" android:label="@string/app_name" android:exported="true" android:enabled="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="com.tzswitch.zone.LauncherAccent3" android:targetActivity="com.tzswitch.zone.MainActivity" android:icon="@mipmap/ic_launcher_t3" android:label="@string/app_name" android:exported="true" android:enabled="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="com.tzswitch.zone.LauncherAccent4" android:targetActivity="com.tzswitch.zone.MainActivity" android:icon="@mipmap/ic_launcher_t4" android:label="@string/app_name" android:exported="true" android:enabled="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="com.tzswitch.zone.LauncherAccent5" android:targetActivity="com.tzswitch.zone.MainActivity" android:icon="@mipmap/ic_launcher_t5" android:label="@string/app_name" android:exported="true" android:enabled="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="com.tzswitch.zone.LauncherAccent6" android:targetActivity="com.tzswitch.zone.MainActivity" android:icon="@mipmap/ic_launcher_t6" android:label="@string/app_name" android:exported="true" android:enabled="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="com.tzswitch.zone.LauncherAccent7" android:targetActivity="com.tzswitch.zone.MainActivity" android:icon="@mipmap/ic_launcher_t7" android:label="@string/app_name" android:exported="true" android:enabled="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <service android:name="com.tzswitch.zone.IpWatchService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="按网络 IP 自动切换系统时区" />
+        </service>
+        <service android:name="com.tzswitch.zone.ZoneBarService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="通知栏常驻显示当前系统时区" />
+        </service>
+        <service android:label="@string/tile_label" android:icon="@drawable/ic_stat_tz" android:name="com.tzswitch.zone.TzTileService" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE" android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <receiver android:name="com.tzswitch.zone.TzRestoreReceiver" android:exported="false" />
+        <provider android:name="rikka.shizuku.ShizukuProvider" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" android:enabled="true" android:exported="true" android:multiprocess="false" android:authorities="com.tzswitch.zone.shizuku" />
+        <meta-data android:name="moe.shizuku.client.V3_SUPPORT" android:value="true" />
+    </application>
+</manifest>
