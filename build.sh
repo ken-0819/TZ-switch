@@ -1,28 +1,31 @@
-#!/data/user/0/com.agy/files/usr/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 
-export PREFIX="/data/user/0/com.agy/files/usr"
-export PATH="$PREFIX/bin:$PATH"
-export HOME="/data/user/0/com.agy/files"
+export LANG=C.UTF-8
+export LC_ALL=C.UTF-8
 
-PROJ="/storage/emulated/0/ken/Ai/antigravity/时区快切"
-ANDROID_JAR="$PREFIX/opt/android-sdk/platforms/android-35/android.jar"
-WORK="$PREFIX/tmp/tzbuild"
+PROJ="/storage/emulated/0/ken/Ai/公用AI项目/时区快切"
+ANDROID_JAR="/root/android-sdk/platforms/android-35/android.jar"
+AAPT2="/root/android-sdk/aapt2"
+WORK="/tmp/tzbuild"
 KEYSTORE="$PROJ/scripts/tzswitch-fix.jks"
-OUT_APK="$PROJ/dist/tz-switch-1.4.1.apk"
+OUT_APK="$PROJ/dist/tz-switch-1.4.2.apk"
 
 rm -rf "$WORK"
-mkdir -p "$WORK/res_clean" "$WORK/compiled_res" "$WORK/gen" "$WORK/classes" "$WORK/dex" "$PROJ/dist"
+mkdir -p "$WORK/src" "$WORK/res_clean" "$WORK/compiled_res" "$WORK/gen" "$WORK/classes" "$WORK/dex" "$PROJ/dist"
 
-# 1. Prepare clean resources (exclude apktool's public.xml)
+# Copy sources, manifest, resources, keystore to pure ASCII path (FUSE/Java UTF-8 safe)
+cp -r "$PROJ/src/"* "$WORK/src/"
 cp -r "$PROJ/res/"* "$WORK/res_clean/"
+cp "$PROJ/AndroidManifest.xml" "$WORK/AndroidManifest.xml"
+cp "$KEYSTORE" "$WORK/tzswitch-fix.jks"
 rm -f "$WORK/res_clean/values/public.xml"
 
-# 2. Compile & link resources with aapt2
-aapt2 compile --dir "$WORK/res_clean" -o "$WORK/compiled_res/res.zip"
-aapt2 link \
+# 1. Compile & link resources with aapt2
+"$AAPT2" compile --dir "$WORK/res_clean" -o "$WORK/compiled_res/res.zip"
+"$AAPT2" link \
   -I "$ANDROID_JAR" \
-  --manifest "$PROJ/AndroidManifest.xml" \
+  --manifest "$WORK/AndroidManifest.xml" \
   --java "$WORK/gen" \
   --min-sdk-version 24 \
   --target-sdk-version 35 \
@@ -30,8 +33,8 @@ aapt2 link \
   -o "$WORK/unsigned.apk" \
   "$WORK/compiled_res/res.zip"
 
-# 3. Compile Java sources (excluding stale decompiled R.java)
-find "$PROJ/src" -name "*.java" ! -name "R.java" > "$WORK/sources.list"
+# 2. Compile Java sources (excluding stale decompiled R.java)
+find "$WORK/src" -name "*.java" ! -name "R.java" > "$WORK/sources.list"
 find "$WORK/gen" -name "*.java" >> "$WORK/sources.list"
 
 javac -source 11 -target 11 -encoding UTF-8 \
@@ -39,11 +42,11 @@ javac -source 11 -target 11 -encoding UTF-8 \
   -d "$WORK/classes" \
   @"$WORK/sources.list"
 
-# 4. Dex with d8
+# 3. Dex with d8
 find "$WORK/classes" -name "*.class" > "$WORK/classes.list"
 d8 --min-api 24 --lib "$ANDROID_JAR" --output "$WORK/dex" @"$WORK/classes.list"
 
-# 5. Add classes.dex into unsigned.apk with 4-byte alignment for stored entries (required for API 30+)
+# 4. Add classes.dex into unsigned.apk with 4-byte alignment for stored entries (required for API 30+)
 python3 - "$WORK/unsigned.apk" "$WORK/dex/classes.dex" "$WORK/aligned.apk" <<'PY'
 import sys, zipfile
 
@@ -54,7 +57,6 @@ def write_aligned(zout, filename, data, compress_type):
     zi.compress_type = compress_type
     if compress_type == zipfile.ZIP_STORED:
         pos = zout.fp.tell()
-        # Local file header is 30 bytes + len(filename) + len(extra)
         data_offset = pos + 30 + len(filename.encode('utf-8'))
         pad = (4 - (data_offset % 4)) % 4
         if pad:
@@ -70,7 +72,6 @@ with zipfile.ZipFile(in_apk, 'r') as zin, zipfile.ZipFile(out_apk, 'w') as zout:
         dex_bytes = f.read()
     write_aligned(zout, 'classes.dex', dex_bytes, zipfile.ZIP_DEFLATED)
 
-# Verify 4-byte alignment of resources.arsc
 with zipfile.ZipFile(out_apk, 'r') as zchk:
     info = zchk.getinfo('resources.arsc')
     with open(out_apk, 'rb') as f:
@@ -84,27 +85,17 @@ with zipfile.ZipFile(out_apk, 'r') as zchk:
         print(f"Verified resources.arsc: STORED, 4-byte aligned (offset={off})")
 PY
 
-# 6. Ensure signing keystore exists
-mkdir -p "$(dirname "$KEYSTORE")"
-if [ ! -f "$KEYSTORE" ]; then
-  keytool -genkeypair -v \
-    -keystore "$KEYSTORE" \
-    -storepass tzswitch \
-    -keypass tzswitch \
-    -alias tzswitch \
-    -keyalg RSA -keysize 2048 -validity 10000 \
-    -dname "CN=TzSwitch, OU=Dev, O=TzSwitch, L=Local, S=Local, C=CN"
-fi
-
-# 7. Sign APK (v1 + v2 + v3)
+# 5. Sign APK (v1 + v2 + v3)
 apksigner sign \
-  --ks "$KEYSTORE" \
+  --ks "$WORK/tzswitch-fix.jks" \
   --ks-pass pass:tzswitch \
   --key-pass pass:tzswitch \
   --ks-key-alias tzswitch \
   --out "$WORK/signed.apk" \
   "$WORK/aligned.apk"
 
-apksigner verify --verbose "$WORK/signed.apk"
+apksigner verify --verbose --print-certs "$WORK/signed.apk"
+rm -f "$PROJ/dist/tz-switch-1.4.1.apk"
 cp "$WORK/signed.apk" "$OUT_APK"
+cp "$WORK/signed.apk" "/storage/emulated/0/ken/项目包/APK/tz-switch-1.4.2.apk"
 ls -lh "$OUT_APK"

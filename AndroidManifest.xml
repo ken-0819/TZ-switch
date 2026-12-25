@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest android:versionCode="174" android:versionName="1.4.1" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="com.tzswitch.zone" platformBuildVersionCode="35" platformBuildVersionName="15"
+<manifest android:versionCode="175" android:versionName="1.4.2" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="com.tzswitch.zone" platformBuildVersionCode="35" platformBuildVersionName="15"
   xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
     <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />

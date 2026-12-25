@@ -191,8 +191,8 @@ public class MainActivity extends Activity {
     private static final String[] ACCENT_NAME = {"青绿", "蓝", "天蓝", "紫", "橙", "粉", "玫红", "金"};
     private static final int[] ACCENT_DARK = {-10556716, -10443270, -14494738, -5796870, -290244, -757066, -298619, -278748};
     private static final int[] ACCENT_LIGHT = {-16411031, -14326805, -16215630, -8635667, -1419252, -2414729, -2024120, -2525434};
-    private static final String VERSION = "1.4.1";
-    private static final String[][] CHANGELOG = {new String[]{VERSION, "自动适配不同机型的界面尺寸（按屏幕短边整体缩放布局，字号仍完全跟随系统设置，无设置开关）；修复「权限自检」闪退"}, new String[]{"1.4.0", "动效与功能大升级：新增下拉控制中心快捷磁贴、跨时区时间换算滑块、临时切换定时自动恢复、切换历史与一键回退、配置 JSON 备份恢复与地区卡片相对时差标签，常用上限提升至 12 个；新增自动回退权限模式与通知栏上下双向切换；优化卡片按压回弹、激活态渐变、单卡增删平滑过渡、拖拽边缘连续滚屏与跟随系统深浅色实时联动，并补齐全部 6 种语言适配"}, new String[]{"1.3.9", "设置新增「默认城市」与「时区列表」：默认城市可按 UTC配置并覆盖自动检测锁，时区列表按 UTC从早到晚排列；自动检测也会优先落到同区默认城市"}, new String[]{"1.3.8", "回退到无 VPN 的两页版本；修复底部导航滑块与放大动画越出胶囊的问题"}, new String[]{"1.3.7", "恢复底部胶囊本体；让导航覆盖在页面之上，去掉胶囊外那条灰底涂层，滚动内容可从胶囊后面经过"}, new String[]{"1.3.6", "底部切页栏去掉绿色胶囊外面的灰底与描边，只保留绿色指示块和文字，页面内容可以直接透出"}, new String[]{"1.3.5", "点击「通知栏常驻」开关时不再重建整页，消除切换瞬间的闪屏"}, new String[]{"1.3.4", "外观模式的三个按钮去掉未选中项底色，选中项只保留淡主题色底、去掉描边，减少割裂感"}, new String[]{"1.3.3", "运行模式引导补上模式名称与说明文字；Root 换为 Material 扳手图标，Shizuku 换为官方应用图标"}, new String[]{"1.3.2", "外观模式改为浅色 / 深色 / 跟随系统三个按钮；首次运行模式引导改为左右双卡，左上角加 Root 扳手与 Shizuku 水滴图标"}, new String[]{"1.3.1", "设置里的「诊断」改名为「运行」，运行模式选择直接并入该组"}, new String[]{"1.3.0", "首次启动增加运行模式引导，Root / Shizuku二选一；设置页可直接切换；完善 Root 通道（su检测、cmd alarm + setprop兜底）"}, new String[]{"1.2.20", "修复关闭「定时检测」时检测间隔区域收起动画跳变的问题；改为高度、透明度和边距同步渐变"}, new String[]{"1.2.19", "去掉长按；手指一放到绿色模块上就立即播放 180ms 放大动画，松手回弹"}, new String[]{"1.2.18", "绿色模块颜色调浅、透明度降到约 50%；长按放大后不再检测手指是否离开模块"}, new String[]{"1.2.17", "只有手指按在绿色模块上才允许长按放大；绿色模块改为统一主题色，去掉顶部高光、渐变和白色描边"}, new String[]{"1.2.16", "去掉背景抠图；绿色指示块改为纯半透明主题色玻璃层，用柔化边缘、半透明填充和顶部高光表现模糊质感"}, new String[]{"1.2.15", "模糊玻璃改用 BitmapShader 在圆角内着色，修复放大时出现矩形底的问题；保留 180ms 放大动画"}, new String[]{"1.2.14", "绿色指示块新增 180ms 放大动画；模糊玻璃改为软件圆角蒙版，不再出现矩形底色或被硬裁的边"}, new String[]{"1.2.13", "绿色指示块改为自绘圆角图层，不再用轮廓裁剪；长按触发缩短到 250ms，放大时背后的胶囊边框会以模糊形式透出"}, new String[]{"1.2.12", "绿色指示块改为长按才放大，普通点按不再放大；放大时抓取并模糊它背后的页面，做出液态玻璃效果"}, new String[]{"1.2.11", "底部导航胶囊改为左右收窄、上下加高；关闭胶囊自身的轮廓裁切，绿色指示块放大后不再被圆角或页面层盖住"}, new String[]{"1.2.10", "底部导航胶囊整体缩短；绿色指示块放大到 1.36 倍，并允许绘制到页面层之上，不再被裁切遮挡"}, new String[]{"1.2.9", "底部切页的绿色指示块按下或拖动时放大，并越出胶囊边框；开关滑块恢复为原来的过渡，不再整体缩放"}, new String[]{"1.2.8", "滑块抬起后保持约 140ms 再回弹，快速点按也能看到放大；设置生效延后到动画之后"}, new String[]{"1.2.7", "修复滑块抬起动画被页面重建打断的问题：按下立即放大，动画结束后设置才生效"}, new String[]{"1.2.6", "滑块放大时允许越出卡片边框，不再被父容器裁切；点击整行也会触发滑块抬起与回弹"}, new String[]{"1.2.5", "滑块按下时放大抬起，拖动超过阈值时震动一次，松手回弹；拖动与切换只震一次，不重复"}, new String[]{"1.2.4", "深色模式、自动检测、通知栏等滑块开关切换时新增一次震动反馈；受「震动反馈」总开关控制"}, new String[]{"1.2.3", "自动检测锁定红条的震动改为普通震动，只触发一次"}, new String[]{"1.2.2", "切换、添加、移除时区以及自动检测锁定红条都会给出震动反馈；全部受「震动反馈」开关控制，关闭后这些震动一并取消"}, new String[]{"1.2.0", "「视觉效果」新增震动反馈开关，默认开启；关闭后点击、切换与时区切换等操作不再震动"}, new String[]{"1.1.2", "检测完成后结果文字改用新的成功色，并同步刷新为最新地区与时间；「立即检测」按钮恢复可用"}, new String[]{"1.1.1", "检测结果行改为内嵌「立即检测」按钮；点击后按钮立即显示「检测中」并给出按压缩放与触感反馈，检测完成后自动恢复"}, new String[]{"1.1.0", "新增四种检测触发方式：定时、网络变化、流量变化、VPN变化，可多选并存；检测间隔移入检测方式并新增 30 / 60 秒；优化弹窗展开与勾选动效，清理重复缓动对象和未使用代码"}, new String[]{"1.0.0", "正式版：动效整体重做（标题与提示条同步过渡、页面切换更顺、拖动自动滚屏、弹窗统一滑入），并修复时区写入校验、通知栏时钟刷新、主题切换后列表跳动等多处问题"}, new String[]{"3.22", "图标回退为之前的样子，后续不再改动图标"}, new String[]{"3.21", "应用图标与通知图标改为地球加箭头，和时钟彻底区分开"}, new String[]{"3.20", "通知小图标改为粗圆环加短指针，和桌面图标同构"}, new String[]{"3.19", "通知小图标改为与桌面图标同构的表盘剪影（圆环加两根指针）"}, new String[]{"3.18", "初始不再预置台北与东京；列表为空时显示提示；权限自检从系统页面返回后自动重检"}, new String[]{"3.17", "通知恢复为原来的时钟图标，取消自定义大图标"}, new String[]{"3.16", "去掉通知里重复的小图标，只保留左侧应用图标"}, new String[]{"3.15", "通知的左侧图标改用完整的应用图标，不再使用小尺寸单色图标"}, new String[]{"3.14", "通知改用自带表盘大图标（不再受系统图标缓存影响），并提升通知重要级别避免被国产 ROM 折叠"}, new String[]{"3.13", "通知栏图标改为与桌面图标一致的简约表盘（圆环 + 两根指针）"}, new String[]{"3.12", "统一二级菜单：所有弹窗同一宽度与遮罩，检测间隔补齐关闭按钮并收紧行距"}, new String[]{"3.11", "动画统一优化：提示条淡入上移、页面切换带方向感、列表逐项淡入、所有弹窗缩放进出场"}, new String[]{"3.10", "应用图标改为简约风格：深色底上的单色表盘，去掉多余配色"}, new String[]{"3.9", "按 IP检测间隔可调：0.5 / 1 / 2 / 3 / 5 / 10 秒六档，默认 2 秒"}, new String[]{"3.8", "新增通知栏常驻（可直接切到下一个地区）；系统时区被外部修改时给出提示；切换失败时列出每条通道的具体原因"}, new String[]{"3.7", "新增跨日与夏令时标记、首次引导、权限自检、崩溃日志与系统时区设置入口；适配系统字体放大"}, new String[]{"3.6", "修复日语标题被遮挡；标题改为从左上角放大；列表标题单行不再挤压；有消息时标题适度缩小并紧贴提示条"}, new String[]{"3.4", "日语标题改短，并修复标题区占位回收"}, new String[]{"3.3", "标题缩小时同步收回占位高度，下方模块不再留白"}, new String[]{"3.2", "阿拉伯语界面固定从左到右排版，补齐搜索提示等漏译文案"}, new String[]{"3.1", "语言改为二级菜单，新增日本語 / العربية / Español，共 6 种界面语言"}, new String[]{"3.0", "设置页新增语言：界面支持简体中文 / 繁體中文 / English，切换后立即生效"}, new String[]{"2.9", "新增按 IP定位：后台每 2 秒检测并自动切换时区；自动时区独立成模块不占地区名额；开启时锁定手动切换并红条抖动提示"}, new String[]{"2.8", "底部导航支持左右拖动切换；首次进入自动弹出最近一次更新内容"}, new String[]{"2.7", "主题色支持自定义：色板左侧彩虹加号可自选任意颜色，减号一键恢复默认"}, new String[]{"2.6", "主题色可自选：深色默认青绿、浅色默认蓝，共 8 种配色"}, new String[]{"2.5", "标题放大占满上方标题区，有消息时等比缩小让位"}, new String[]{"2.4", "大标题折叠：有消息时标题平滑缩小，给提示让出空间"}, new String[]{"2.3", "标题区固定高度，提示条不再挤压内容；添加按钮移至地区列表旁"}, new String[]{"2.2", "提示条移至顶部并显示倒计时；修复拖到列表末尾无法换位"}, new String[]{"2.1", "拖动排序限位在列表内，松手平滑落位"}, new String[]{"2.0", "底部胶囊导航；独立设置页；深色 / 浅色主题"}, new String[]{"1.6", "新增多地区管理，最多 8 个，可增删与拖动排序"}, new String[]{"1.2", "添加地区与删除确认面板重做，风格统一"}, new String[]{"1.1", "切换改由 Shizuku 以 shell 身份下发"}, new String[]{"1.0", "首个正式版：台北 / 东京一键切换系统底层时区"}};
+    private static final String VERSION = "1.4.2";
+    private static final String[][] CHANGELOG = {new String[]{VERSION, "IP 自动定位升级为多源并发多数决投票（接入 ipwho.is / ip.sb / ipinfo / geojs / ipquery 等 7 源交叉验证），修复广播 IP 被单一数据库误判导致定位偏移的问题，移除异常接口并新增出口 IP 缓存降频防限流"}, new String[]{"1.4.1", "自动适配不同机型的界面尺寸（按屏幕短边整体缩放布局，字号仍完全跟随系统设置，无设置开关）；修复「权限自检」闪退"}, new String[]{"1.4.0", "动效与功能大升级：新增下拉控制中心快捷磁贴、跨时区时间换算滑块、临时切换定时自动恢复、切换历史与一键回退、配置 JSON 备份恢复与地区卡片相对时差标签，常用上限提升至 12 个；新增自动回退权限模式与通知栏上下双向切换；优化卡片按压回弹、激活态渐变、单卡增删平滑过渡、拖拽边缘连续滚屏与跟随系统深浅色实时联动，并补齐全部 6 种语言适配"}, new String[]{"1.3.9", "设置新增「默认城市」与「时区列表」：默认城市可按 UTC配置并覆盖自动检测锁，时区列表按 UTC从早到晚排列；自动检测也会优先落到同区默认城市"}, new String[]{"1.3.8", "回退到无 VPN 的两页版本；修复底部导航滑块与放大动画越出胶囊的问题"}, new String[]{"1.3.7", "恢复底部胶囊本体；让导航覆盖在页面之上，去掉胶囊外那条灰底涂层，滚动内容可从胶囊后面经过"}, new String[]{"1.3.6", "底部切页栏去掉绿色胶囊外面的灰底与描边，只保留绿色指示块和文字，页面内容可以直接透出"}, new String[]{"1.3.5", "点击「通知栏常驻」开关时不再重建整页，消除切换瞬间的闪屏"}, new String[]{"1.3.4", "外观模式的三个按钮去掉未选中项底色，选中项只保留淡主题色底、去掉描边，减少割裂感"}, new String[]{"1.3.3", "运行模式引导补上模式名称与说明文字；Root 换为 Material 扳手图标，Shizuku 换为官方应用图标"}, new String[]{"1.3.2", "外观模式改为浅色 / 深色 / 跟随系统三个按钮；首次运行模式引导改为左右双卡，左上角加 Root 扳手与 Shizuku 水滴图标"}, new String[]{"1.3.1", "设置里的「诊断」改名为「运行」，运行模式选择直接并入该组"}, new String[]{"1.3.0", "首次启动增加运行模式引导，Root / Shizuku二选一；设置页可直接切换；完善 Root 通道（su检测、cmd alarm + setprop兜底）"}, new String[]{"1.2.20", "修复关闭「定时检测」时检测间隔区域收起动画跳变的问题；改为高度、透明度和边距同步渐变"}, new String[]{"1.2.19", "去掉长按；手指一放到绿色模块上就立即播放 180ms 放大动画，松手回弹"}, new String[]{"1.2.18", "绿色模块颜色调浅、透明度降到约 50%；长按放大后不再检测手指是否离开模块"}, new String[]{"1.2.17", "只有手指按在绿色模块上才允许长按放大；绿色模块改为统一主题色，去掉顶部高光、渐变和白色描边"}, new String[]{"1.2.16", "去掉背景抠图；绿色指示块改为纯半透明主题色玻璃层，用柔化边缘、半透明填充和顶部高光表现模糊质感"}, new String[]{"1.2.15", "模糊玻璃改用 BitmapShader 在圆角内着色，修复放大时出现矩形底的问题；保留 180ms 放大动画"}, new String[]{"1.2.14", "绿色指示块新增 180ms 放大动画；模糊玻璃改为软件圆角蒙版，不再出现矩形底色或被硬裁的边"}, new String[]{"1.2.13", "绿色指示块改为自绘圆角图层，不再用轮廓裁剪；长按触发缩短到 250ms，放大时背后的胶囊边框会以模糊形式透出"}, new String[]{"1.2.12", "绿色指示块改为长按才放大，普通点按不再放大；放大时抓取并模糊它背后的页面，做出液态玻璃效果"}, new String[]{"1.2.11", "底部导航胶囊改为左右收窄、上下加高；关闭胶囊自身的轮廓裁切，绿色指示块放大后不再被圆角或页面层盖住"}, new String[]{"1.2.10", "底部导航胶囊整体缩短；绿色指示块放大到 1.36 倍，并允许绘制到页面层之上，不再被裁切遮挡"}, new String[]{"1.2.9", "底部切页的绿色指示块按下或拖动时放大，并越出胶囊边框；开关滑块恢复为原来的过渡，不再整体缩放"}, new String[]{"1.2.8", "滑块抬起后保持约 140ms 再回弹，快速点按也能看到放大；设置生效延后到动画之后"}, new String[]{"1.2.7", "修复滑块抬起动画被页面重建打断的问题：按下立即放大，动画结束后设置才生效"}, new String[]{"1.2.6", "滑块放大时允许越出卡片边框，不再被父容器裁切；点击整行也会触发滑块抬起与回弹"}, new String[]{"1.2.5", "滑块按下时放大抬起，拖动超过阈值时震动一次，松手回弹；拖动与切换只震一次，不重复"}, new String[]{"1.2.4", "深色模式、自动检测、通知栏等滑块开关切换时新增一次震动反馈；受「震动反馈」总开关控制"}, new String[]{"1.2.3", "自动检测锁定红条的震动改为普通震动，只触发一次"}, new String[]{"1.2.2", "切换、添加、移除时区以及自动检测锁定红条都会给出震动反馈；全部受「震动反馈」开关控制，关闭后这些震动一并取消"}, new String[]{"1.2.0", "「视觉效果」新增震动反馈开关，默认开启；关闭后点击、切换与时区切换等操作不再震动"}, new String[]{"1.1.2", "检测完成后结果文字改用新的成功色，并同步刷新为最新地区与时间；「立即检测」按钮恢复可用"}, new String[]{"1.1.1", "检测结果行改为内嵌「立即检测」按钮；点击后按钮立即显示「检测中」并给出按压缩放与触感反馈，检测完成后自动恢复"}, new String[]{"1.1.0", "新增四种检测触发方式：定时、网络变化、流量变化、VPN变化，可多选并存；检测间隔移入检测方式并新增 30 / 60 秒；优化弹窗展开与勾选动效，清理重复缓动对象和未使用代码"}, new String[]{"1.0.0", "正式版：动效整体重做（标题与提示条同步过渡、页面切换更顺、拖动自动滚屏、弹窗统一滑入），并修复时区写入校验、通知栏时钟刷新、主题切换后列表跳动等多处问题"}, new String[]{"3.22", "图标回退为之前的样子，后续不再改动图标"}, new String[]{"3.21", "应用图标与通知图标改为地球加箭头，和时钟彻底区分开"}, new String[]{"3.20", "通知小图标改为粗圆环加短指针，和桌面图标同构"}, new String[]{"3.19", "通知小图标改为与桌面图标同构的表盘剪影（圆环加两根指针）"}, new String[]{"3.18", "初始不再预置台北与东京；列表为空时显示提示；权限自检从系统页面返回后自动重检"}, new String[]{"3.17", "通知恢复为原来的时钟图标，取消自定义大图标"}, new String[]{"3.16", "去掉通知里重复的小图标，只保留左侧应用图标"}, new String[]{"3.15", "通知的左侧图标改用完整的应用图标，不再使用小尺寸单色图标"}, new String[]{"3.14", "通知改用自带表盘大图标（不再受系统图标缓存影响），并提升通知重要级别避免被国产 ROM 折叠"}, new String[]{"3.13", "通知栏图标改为与桌面图标一致的简约表盘（圆环 + 两根指针）"}, new String[]{"3.12", "统一二级菜单：所有弹窗同一宽度与遮罩，检测间隔补齐关闭按钮并收紧行距"}, new String[]{"3.11", "动画统一优化：提示条淡入上移、页面切换带方向感、列表逐项淡入、所有弹窗缩放进出场"}, new String[]{"3.10", "应用图标改为简约风格：深色底上的单色表盘，去掉多余配色"}, new String[]{"3.9", "按 IP检测间隔可调：0.5 / 1 / 2 / 3 / 5 / 10 秒六档，默认 2 秒"}, new String[]{"3.8", "新增通知栏常驻（可直接切到下一个地区）；系统时区被外部修改时给出提示；切换失败时列出每条通道的具体原因"}, new String[]{"3.7", "新增跨日与夏令时标记、首次引导、权限自检、崩溃日志与系统时区设置入口；适配系统字体放大"}, new String[]{"3.6", "修复日语标题被遮挡；标题改为从左上角放大；列表标题单行不再挤压；有消息时标题适度缩小并紧贴提示条"}, new String[]{"3.4", "日语标题改短，并修复标题区占位回收"}, new String[]{"3.3", "标题缩小时同步收回占位高度，下方模块不再留白"}, new String[]{"3.2", "阿拉伯语界面固定从左到右排版，补齐搜索提示等漏译文案"}, new String[]{"3.1", "语言改为二级菜单，新增日本語 / العربية / Español，共 6 种界面语言"}, new String[]{"3.0", "设置页新增语言：界面支持简体中文 / 繁體中文 / English，切换后立即生效"}, new String[]{"2.9", "新增按 IP定位：后台每 2 秒检测并自动切换时区；自动时区独立成模块不占地区名额；开启时锁定手动切换并红条抖动提示"}, new String[]{"2.8", "底部导航支持左右拖动切换；首次进入自动弹出最近一次更新内容"}, new String[]{"2.7", "主题色支持自定义：色板左侧彩虹加号可自选任意颜色，减号一键恢复默认"}, new String[]{"2.6", "主题色可自选：深色默认青绿、浅色默认蓝，共 8 种配色"}, new String[]{"2.5", "标题放大占满上方标题区，有消息时等比缩小让位"}, new String[]{"2.4", "大标题折叠：有消息时标题平滑缩小，给提示让出空间"}, new String[]{"2.3", "标题区固定高度，提示条不再挤压内容；添加按钮移至地区列表旁"}, new String[]{"2.2", "提示条移至顶部并显示倒计时；修复拖到列表末尾无法换位"}, new String[]{"2.1", "拖动排序限位在列表内，松手平滑落位"}, new String[]{"2.0", "底部胶囊导航；独立设置页；深色 / 浅色主题"}, new String[]{"1.6", "新增多地区管理，最多 8 个，可增删与拖动排序"}, new String[]{"1.2", "添加地区与删除确认面板重做，风格统一"}, new String[]{"1.1", "切换改由 Shizuku 以 shell 身份下发"}, new String[]{"1.0", "首个正式版：台北 / 东京一键切换系统底层时区"}};
     private boolean dark = true;
     private int accentDarkIndex = 0;
     private int accentLightIndex = 1;
@@ -816,7 +816,7 @@ public class MainActivity extends Activity {
         new Thread(new Runnable() { // from class: com.tzswitch.zone.MainActivity.15
             @Override // java.lang.Runnable
             public void run() {
-                final IpLocator.Result resultLookup = IpLocator.lookup();
+                final IpLocator.Result resultLookup = IpLocator.lookup(!z);
                 MainActivity.this.ui.post(new Runnable() { // from class: com.tzswitch.zone.MainActivity.15.1
                     @Override // java.lang.Runnable
                     public void run() {
@@ -1051,7 +1051,7 @@ public class MainActivity extends Activity {
         this.titleGroup = linearLayout2;
         TextView textViewLabel = label("时区快切", 56, this.C_TEXT, true);
         textViewLabel.setLetterSpacing(0.02f);
-        TextView textViewLabel2 = label("SYSTEM TIME ZONE SWITCHER · v1.4.1", 13, this.C_SUB, false);
+        TextView textViewLabel2 = label("SYSTEM TIME ZONE SWITCHER · v1.4.2", 13, this.C_SUB, false);
         this.tvTitleSub = textViewLabel2;
         textViewLabel2.setLetterSpacing(0.13f);
         linearLayout2.addView(textViewLabel);
@@ -1956,7 +1956,7 @@ public class MainActivity extends Activity {
         TextView textViewLabel = label("设置", 23, this.C_TEXT, true);
         textViewLabel.setLetterSpacing(0.02f);
         linearLayoutTitleTexts.addView(textViewLabel);
-        TextView textViewLabel2 = label("PREFERENCES · v1.4.1", 9, this.C_SUB, false);
+        TextView textViewLabel2 = label("PREFERENCES · v1.4.2", 9, this.C_SUB, false);
         textViewLabel2.setLetterSpacing(0.13f);
         linearLayoutTitleTexts.addView(textViewLabel2, margin(0, dp(3), 0, 0));
         linearLayoutTitleRow.addView(linearLayoutTitleTexts, new LinearLayout.LayoutParams(-2, -2));
@@ -2110,14 +2110,14 @@ public class MainActivity extends Activity {
         linearLayout.addView(linearLayoutGroupCard6, margin(0, 0, 0, dp(18)));
         linearLayout.addView(groupTitle("关于"));
         LinearLayout linearLayoutGroupCard7 = groupCard();
-        linearLayoutGroupCard7.addView(navRow("更新日志", "v1.4.1 与历史版本改动", new View.OnClickListener() { // from class: com.tzswitch.zone.MainActivity.56
+        linearLayoutGroupCard7.addView(navRow("更新日志", "v1.4.2 与历史版本改动", new View.OnClickListener() { // from class: com.tzswitch.zone.MainActivity.56
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 MainActivity.this.showChangelogDialog();
             }
         }));
         linearLayoutGroupCard7.addView(divider());
-        linearLayoutGroupCard7.addView(infoRow("版本", "v1.4.1"));
+        linearLayoutGroupCard7.addView(infoRow("版本", "v1.4.2"));
         linearLayoutGroupCard7.addView(divider());
         linearLayoutGroupCard7.addView(infoRow("时区通道", backendDisplayName()));
         linearLayout.addView(linearLayoutGroupCard7, margin(0, 0, 0, dp(18)));
@@ -3844,7 +3844,7 @@ public class MainActivity extends Activity {
         bg(linearLayout, this.C_CARD, this.C_STROKE, 1, 24);
         linearLayout.setPadding(dp(20), dp(18), dp(20), dp(16));
         linearLayout.addView(label("欢迎使用时区快切", 18, this.C_TEXT, true));
-        TextView textViewLabelRaw = labelRaw("v1.4.1", 9, this.C_SUB, false);
+        TextView textViewLabelRaw = labelRaw("v1.4.2", 9, this.C_SUB, false);
         textViewLabelRaw.setLetterSpacing(0.08f);
         linearLayout.addView(textViewLabelRaw, margin(0, dp(4), 0, dp(16)));
         String[] strArr = {"点地区卡片即可切换系统时区", "运行模式：在设置里直接切换 Root / Shizuku", "按 IP定位：后台自动检测并切换，开启后锁定手动", "排序与删除：按住 ≡ 拖动，点 × 移除"};
@@ -4196,7 +4196,7 @@ public class MainActivity extends Activity {
         linearLayout.setOrientation(1);
         bg(linearLayout, this.C_CARD, this.C_STROKE, 1, 24);
         linearLayout.setPadding(dp(18), dp(16), dp(18), dp(14));
-        linearLayout.addView(dialogHeader("崩溃日志", "v1.4.1 · 最多保留3条", dialog), margin(0, 0, 0, dp(10)));
+        linearLayout.addView(dialogHeader("崩溃日志", "v1.4.2 · 最多保留3条", dialog), margin(0, 0, 0, dp(10)));
         ScrollView scrollView = new ScrollView(this);
         scrollView.setVerticalScrollBarEnabled(false);
         TextView textViewLabelRaw = labelRaw(str, 9, this.C_SUB, false);
@@ -5251,7 +5251,7 @@ public class MainActivity extends Activity {
         bg(linearLayout2, this.C_CARD, this.C_STROKE, 1, 24);
         linearLayout2.setPadding(dp(20), dp(18), dp(20), dp(14));
         int i4 = 10;
-        linearLayout2.addView(dialogHeader("更新日志", "当前版本 v1.4.1", dialog), margin(0, 0, 0, dp(10)));
+        linearLayout2.addView(dialogHeader("更新日志", "当前版本 v1.4.2", dialog), margin(0, 0, 0, dp(10)));
         int i5 = (int) (getResources().getDisplayMetrics().heightPixels * 0.52f);
         ScrollView scrollView = new ScrollView(this);
         scrollView.setVerticalScrollBarEnabled(false);

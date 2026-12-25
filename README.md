@@ -6,7 +6,7 @@
 
 ## 功能
 
-- **自动切换**：跟随网络状态（IP 归属地）自动切换系统时区
+- **自动切换**：多源并发多数决投票检测出口 IP 归属地，自动切换系统时区（抗广播 IP 单库误判，支持 IP 缓存降频防限流）
 - **手动切换**：主页卡片一键切换；通知栏「上一个 / 下一个」；桌面 QS 快捷磁贴
 - **定时检测**：后台按设定间隔检测网络变化并自动切换
 - **通知栏常驻**：显示当前时区与时间，图标随主题色变化
@@ -38,7 +38,7 @@ python3 scripts/make_icon.py
 # 2. 一键构建并签名
 bash scripts/build_local.sh
 
-# 产物：dist/tz-switch-1.4.1.apk
+# 产物：dist/tz-switch-1.4.2.apk
 ```
 
 `scripts/build_local.sh` 内的路径请按本机环境修改：
@@ -48,8 +48,8 @@ bash scripts/build_local.sh
 
 ## 版本
 
-- versionName：1.4.1
-- versionCode：173
+- versionName：1.4.2
+- versionCode：175
 - minSdk 24 / targetSdk 35
 
 ## 说明
